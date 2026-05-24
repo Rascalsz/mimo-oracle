@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiMo Oracle — Cross-Chain Oracle Aggregator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🧭</span>
+                <h1>MiMo Oracle</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="nav-btn" data-tab="anomalies">Anomalies</button>
+                <button class="nav-btn" data-tab="compare">Compare</button>
+                <button class="nav-btn" data-tab="stats">Stats</button>
+            </nav>
+        </header>
+
+        <main class="main">
+            <!-- Dashboard Tab -->
+            <section class="tab-content active" id="dashboard">
+                <div class="card">
+                    <h2>Oracle Feed Monitor</h2>
+                    <p class="subtitle">Multi-agent AI pipeline monitors price feeds across chains and oracles</p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Trading Pair</label>
+                            <select id="pair-select">
+                                <option value="ETH/USD">ETH/USD</option>
+                                <option value="BTC/USD">BTC/USD</option>
+                                <option value="SOL/USD">SOL/USD</option>
+                                <option value="AVAX/USD">AVAX/USD</option>
+                                <option value="LINK/USD">LINK/USD</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Chain Filter</label>
+                            <select id="chain-select">
+                                <option value="">All Chains</option>
+                                <option value="ethereum">Ethereum</option>
+                                <option value="arbitrum">Arbitrum</option>
+                                <option value="optimism">Optimism</option>
+                                <option value="polygon">Polygon</option>
+                                <option value="base">Base</option>
+                                <option value="avalanche">Avalanche</option>
+                                <option value="binance">BSC</option>
+                                <option value="solana">Solana</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="deep-analysis" checked>
+                            <span>Deep Analysis (5 agents, ~300K tokens)</span>
+                        </label>
+                    </div>
+                    <button class="btn-primary" id="analyze-btn">
+                        <span class="btn-icon">🔍</span> Run Analysis
+                    </button>
+                </div>
+
+                <div class="card hidden" id="results-card">
+                    <h2>Feed Analysis Results</h2>
+                    <div class="feeds-grid" id="feeds-grid"></div>
+                    <div class="anomalies-summary" id="anomalies-summary"></div>
+                    <div class="report" id="detailed-report"></div>
+                </div>
+            </section>
+
+            <!-- Anomalies Tab -->
+            <section class="tab-content" id="anomalies">
+                <div class="card">
+                    <h2>Active Anomalies</h2>
+                    <p class="subtitle">Real-time anomaly detection across oracle feeds</p>
+                    <div class="anomalies-list" id="anomalies-list">
+                        <div class="anomaly-empty">Loading anomalies...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compare Tab -->
+            <section class="tab-content" id="compare">
+                <div class="card">
+                    <h2>Cross-Chain Comparison</h2>
+                    <p class="subtitle">Compare oracle feeds across chains for a trading pair</p>
+                    <div class="form-group">
+                        <label>Trading Pair</label>
+                        <select id="compare-pair">
+                            <option value="ETH/USD">ETH/USD</option>
+                            <option value="BTC/USD">BTC/USD</option>
+                            <option value="SOL/USD">SOL/USD</option>
+                            <option value="AVAX/USD">AVAX/USD</option>
+                            <option value="LINK/USD">LINK/USD</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Chains</label>
+                        <div class="chain-checkboxes">
+                            <label class="checkbox"><input type="checkbox" value="ethereum" checked><span>Ethereum</span></label>
+                            <label class="checkbox"><input type="checkbox" value="arbitrum" checked><span>Arbitrum</span></label>
+                            <label class="checkbox"><input type="checkbox" value="polygon" checked><span>Polygon</span></label>
+                            <label class="checkbox"><input type="checkbox" value="optimism"><span>Optimism</span></label>
+                            <label class="checkbox"><input type="checkbox" value="solana"><span>Solana</span></label>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="compare-btn">
+                        <span class="btn-icon">⚡</span> Compare Feeds
+                    </button>
+                </div>
+                <div class="card hidden" id="compare-results">
+                    <h2>Comparison Results</h2>
+                    <div class="report" id="compare-report"></div>
+                </div>
+            </section>
+
+            <!-- Stats Tab -->
+            <section class="tab-content" id="stats">
+                <div class="card">
+                    <h2>Token Usage Statistics</h2>
+                    <div class="stats-grid" id="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Today's Usage</span>
+                            <span class="stat-value" id="stat-today">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Daily Budget</span>
+                            <span class="stat-value" id="stat-budget">6,000,000</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Remaining</span>
+                            <span class="stat-value" id="stat-remaining">6,000,000</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Utilization</span>
+                            <span class="stat-value" id="stat-util">0%</span>
+                        </div>
+                    </div>
+                    <div class="agent-breakdown" id="agent-breakdown"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>MiMo Oracle v1.0 — Powered by Xiaomi MiMo v2.5</span>
+            <span class="token-counter">Tokens today: <span id="footer-tokens">0</span></span>
+        </footer>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
